@@ -1,6 +1,6 @@
 # Thar and Scorpio Detector
 
-A fun Android app with one button. Point the camera at the road, press **Start**, and it beeps **DANGER** whenever a Mahindra Thar or Scorpio shows up. A counter in the top right keeps the score.
+A fun phone app (Android and iPhone) with one button. Point the camera at the road, press **Start**, and it beeps **DANGER** whenever a Mahindra Thar or Scorpio shows up. A counter in the top right keeps the score.
 
 It is a joke app. It is generous on purpose: a false alarm is fine, a missed Thar is not.
 
@@ -15,18 +15,22 @@ It is a joke app. It is generous on purpose: a false alarm is fine, a missed Tha
 
 Every check costs a little AI usage, so this repository does not come with a shared, ready-to-use backend. You run your own copy and pay for your own usage.
 
-### Option A: import it into Lovable (least setup)
+### Option A: let an AI app builder set it up (least setup)
 
-1. On GitHub, choose **Code → Download ZIP**.
-2. On the Lovable dashboard, open the **+** menu in the prompt box → **Import project to Lovable** → **Upload code**. (Import is rolling out gradually; if the menu item is missing, your account does not have it yet.)
-3. Lovable creates a new project with its own backend, sign-in and AI access, and builds the phone app for you.
+You do not need to write code. Any AI app builder or coding assistant that can work on an existing project will do, for example Lovable, Bolt, Replit, v0, Cursor, Windsurf or Claude Code.
+
+1. On GitHub, choose **Code → Download ZIP**, or copy this repository's address.
+2. Start a new project in your builder from that ZIP or address. Most builders have an "import" or "start from GitHub" option.
+3. Ask it to: set up a backend with anonymous sign-in, connect an AI vision model, fill in the settings listed in `.env.example`, and build the phone app in the `expo` folder.
+
+The detection call in `src/lib/detect.server.ts` is written for one AI gateway. On a builder that offers a different one, ask it to point that file at the vision model you have access to; nothing else in the app depends on which model answers. These builders have not each been tested with this project, so expect a little back and forth.
 
 ### Option B: host it yourself (for developers)
 
 You need three things: a Supabase project, somewhere to run the web backend, and an AI key. You also need [Bun](https://bun.sh).
 
 1. **Supabase**: create a project and turn on **anonymous sign-ins**.
-2. **Settings**: copy `.env.example` to `.env` and fill in your Supabase project's values. `.env` is ignored by git; keep it that way. Set `LOVABLE_API_KEY` there for local runs and as a private secret on your host, or edit `src/lib/detect.server.ts` to call another vision model with your own provider key.
+2. **Settings**: copy `.env.example` to `.env` and fill in your Supabase project's values. `.env` is ignored by git; keep it that way. The AI key named in `.env.example` goes there for local runs and as a private secret on your host. To use a different AI provider, edit `src/lib/detect.server.ts` to call its vision model with your own key.
 3. **Backend**: the repository root is a TanStack Start app.
    ```sh
    bun install
@@ -36,9 +40,7 @@ You need three things: a Supabase project, somewhere to run the web backend, and
    The detection operation is `POST /api/public/detect`. It answers `401` without a signed-in caller.
 4. **Identifiers**: replace the placeholders with your own: `project_id` in `supabase/config.toml`, and `slug`, `scheme`, the Android `package` and the iOS `bundleIdentifier` in `expo/app.json`.
 5. **Phone app**: in `expo/`, run `bun install`, then build with Expo. The app uses native camera and audio modules, so it needs a development or release build, not Expo Go. Set these at build time:
-   - `EXPO_PUBLIC_SUPABASE_URL`
-   - `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
-   - `EXPO_PUBLIC_LOVABLE_API_URL` (the public address of your backend)
+   - the three `EXPO_PUBLIC_…` values listed under "Phone app" in `.env.example`: your Supabase address, its public key, and the public address of your backend.
 
 ### For maintainers: cutting a public copy
 
