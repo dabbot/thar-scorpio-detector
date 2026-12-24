@@ -1,0 +1,65 @@
+{
+  "apiVersion": 1,
+  "unknownEnumValue": "__unknown__",
+  "operations": [
+    {
+      "name": "detectVehicles",
+      "method": "POST",
+      "path": "/api/public/detect",
+      "file": "src/routes/api/public/detect.ts",
+      "summary": "Counts the Thars and Scorpios in one camera snapshot",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "image": {
+            "type": "string",
+            "minLength": 200,
+            "maxLength": 2000000,
+            "pattern": "^[A-Za-z0-9+/]+={0,2}$"
+          }
+        },
+        "required": [
+          "image"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "thar": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "scorpio": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "quip": {
+            "type": "string",
+            "maxLength": 160
+          }
+        },
+        "required": [
+          "thar",
+          "scorpio",
+          "quip"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "sources": {
+    "expo/lib/lovable-api-version.ts": "sha256:bbc28bb4d07a1e7199dd69f190bbfaac8cdd318c897aebaf1647153f5536ce16",
+    "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
+    "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
+    "src/lib/api-schemas/detection.ts": "sha256:8cd0ebecb51a3fec21e95fb2ec5babc20c771575106f7b6ac7476a3359cc6b0c",
+    "src/lib/detect.server.ts": "sha256:69e0ddda3da5214b21fb0de8ec8f99af555d237ab0c6ba739a3ac4fdf3993a64",
+    "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
+    "src/routes/api/public/detect.ts": "sha256:ed484e6c6157f465b4738ebc188f63c4e2dc550fc451c5e751bc3406c3562e86",
+    "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b"
+  }
+}
