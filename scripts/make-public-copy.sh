@@ -21,6 +21,10 @@ git archive HEAD | tar -x -C "$out"
 rm -rf "$out/.env" "$out/.lovable" "$out/roadmap.md"
 printf '\n# Your own backend settings: never commit them\n.env\n.env.*\n!.env.example\n' >> "$out/.gitignore"
 
+# The platform's own notes for this working project do not belong in a public copy.
+sed -i '/<!-- LOVABLE:BEGIN -->/,/<!-- LOVABLE:END -->/d' "$out/AGENTS.md"
+sed -i '/./,$!d' "$out/AGENTS.md"
+
 sed -i -E 's/^project_id *=.*/project_id = "your-project-ref"/' "$out/supabase/config.toml"
 
 python3 - "$out/expo/app.json" <<'PY'
